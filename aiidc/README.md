@@ -30,6 +30,8 @@ Todos os dados editáveis estão em [`assets/js/video-config.js`](assets/js/vide
 - `version`: versão da demonstração, por exemplo `1.0`;
 - `date`: data ISO (`AAAA-MM-DD`), que será formatada em português.
 
+A entrada `overview` corresponde ao vídeo de visão geral da página inicial e aceita ainda `poster` (imagem de capa JPG, PNG ou WebP) e `captions` (legendas WebVTT, apenas se houver locução). Enquanto um campo estiver em `null`, a página mantém o texto de reserva escrito no HTML.
+
 Enquanto um ID ou URL estiver vazio (`null`), a página mostra honestamente “Vídeo em preparação” e não cria o player ou a ligação correspondente. O player usa `youtube-nocookie.com`, não inicia automaticamente e só é criado quando existe um ID válido.
 
 Antes de publicar, execute novamente `node aiidc/scripts/check-site.mjs` a partir da raiz do repositório e abra as quatro páginas no servidor local.

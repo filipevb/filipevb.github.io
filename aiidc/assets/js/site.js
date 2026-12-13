@@ -7,16 +7,9 @@
   if (!config) return;
 
   var youtubeIdIsValid = typeof config.youtubeId === "string" && /^[A-Za-z0-9_-]{11}$/.test(config.youtubeId);
-  var mp4IsValid = false;
-  if (typeof config.mp4Url === "string") {
-    try {
-      var mp4Url = new URL(config.mp4Url, window.location.href);
-      var isLocalPath = /^\/[^/]/.test(config.mp4Url);
-      mp4IsValid = (isLocalPath || mp4Url.protocol === "https:") && /\.mp4(?:$|[?#])/i.test(mp4Url.href);
-    } catch (error) {
-      mp4IsValid = false;
-    }
-  }
+  var mp4IsValid = isMediaUrl(config.mp4Url, /\.mp4(?:$|[?#])/i);
+  var posterIsValid = isMediaUrl(config.poster, /\.(?:jpe?g|png|webp)(?:$|[?#])/i);
+  var captionsIsValid = isMediaUrl(config.captions, /\.vtt(?:$|[?#])/i);
 
   var media = document.querySelector("[data-media]");
   var status = document.querySelector("[data-video-status]");
@@ -46,7 +39,17 @@
     video.muted = true;
     video.playsInline = true;
     video.preload = "metadata";
-    video.setAttribute("aria-label", "Vídeo da demonstração " + key.toUpperCase());
+    if (posterIsValid) video.poster = config.poster;
+    if (captionsIsValid) {
+      var track = document.createElement("track");
+      track.kind = "captions";
+      track.srclang = "pt-PT";
+      track.label = "Português";
+      track.src = config.captions;
+      track.default = true;
+      video.appendChild(track);
+    }
+    video.setAttribute("aria-label", key === "overview" ? "Vídeo de visão geral do percurso" : "Vídeo da demonstração " + key.toUpperCase());
     media.replaceChildren(video);
     media.classList.add("media-frame--ready");
     status.textContent = "Vídeo disponível";
@@ -62,13 +65,24 @@
   }
   if (!youtubeIdIsValid && !mp4IsValid) actions.hidden = true;
 
-  setText("[data-duration]", config.duration || "Até 20 s (duração final por confirmar)");
-  setText("[data-version]", config.version || "Em preparação");
-  setText("[data-date]", formatDate(config.date) || "Por confirmar");
+  // Sem valor confirmado, mantém-se o texto de reserva escrito no HTML de cada página.
+  setText("[data-duration]", config.duration);
+  setText("[data-version]", config.version);
+  setText("[data-date]", formatDate(config.date));
 
+  function isMediaUrl(value, extension) {
+    if (typeof value !== "string") return false;
+    try {
+      var url = new URL(value, window.location.href);
+      var isLocalPath = /^\/[^/]/.test(value);
+      return (isLocalPath || url.protocol === "https:") && extension.test(url.href);
+    } catch (error) {
+      return false;
+    }
+  }
   function setText(selector, value) {
     var element = document.querySelector(selector);
-    if (element) element.textContent = value;
+    if (element && value) element.textContent = value;
   }
   function formatDate(value) {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;

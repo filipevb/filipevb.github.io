@@ -3,35 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AIIDC - Demonstrações suplementares do artefacto: rastreabilidade, verificação e avaliação cega.">
+  <meta name="description" content="AIIDC - Material suplementar da dissertação: da pergunta à evidência e à revisão, com um vídeo de visão geral e três demonstrações.">
   <title>AIIDC - Demonstrações do artefacto</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/aiidc/assets/css/site.css">
+  <script src="/aiidc/assets/js/video-config.js" defer></script>
+  <script src="/aiidc/assets/js/site.js" defer></script>
 </head>
-<body>
+<body data-demo="overview">
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
   <header class="site-header"><div class="site-header__inner">
     <a class="brand" href="/aiidc/" aria-current="page">Artefacto AIIDC</a>
-    <nav class="site-nav" aria-label="Navegação principal"><ul><li><a href="/aiidc/d1-rastreabilidade/">D1</a></li><li><a href="/aiidc/d2-verificacao/">D2</a></li><li><a href="/aiidc/d3-avaliacao-cega/">D3</a></li><li><a href="https://aiidc.site/">Abrir plataforma</a></li></ul></nav>
+    <nav class="site-nav" aria-label="Navegação principal"><ul><li><a href="/aiidc/d1-rastreabilidade/">D1</a></li><li><a href="/aiidc/d2-verificacao/">D2</a></li><li><a href="/aiidc/d3-avaliacao-cega/">D3</a></li><li><a href="https://aiidc.site/">Entrar na plataforma<span class="visually-hidden"> (requer credenciais)</span></a></li></ul></nav>
   </div></header>
   <main id="conteudo">
     <section class="hero" aria-labelledby="titulo">
       <p class="eyebrow">Material suplementar da dissertação</p>
-      <h1 id="titulo">AIIDC - Demonstrações do artefacto</h1>
-      <p class="lead">Três demonstrações breves complementam o capítulo «Implementação»: da resposta citada à decisão do verificador e ao espaço de avaliação humana. O relatório permanece autónomo e compreensível sem estes vídeos.</p>
-      <p>Estas demonstrações documentam funcionalidades da <a href="https://aiidc.site/">plataforma AIIDC</a>.</p>
+      <h1 id="titulo">Da pergunta à evidência e à revisão</h1>
+      <p class="lead">O AIIDC permite consultar documentos complexos com respostas ligadas às passagens de origem. As demonstrações mostram o percurso da pergunta à fonte, o registo de uma decisão do verificador e a interface de avaliação cega. O relatório descreve o método, os resultados e as limitações.</p>
+      <div class="actions"><a class="button button--primary" href="#percurso">Ver percurso completo</a><a class="button" href="#demonstracoes">Explorar demonstrações</a></div>
     </section>
-    <section aria-labelledby="demonstracoes">
-      <h2 id="demonstracoes">Demonstrações</h2>
+
+    <section class="overview" id="percurso" aria-labelledby="percurso-titulo">
+      <h2 id="percurso-titulo">O percurso em cerca de 90 segundos</h2>
+      <p>Uma visita guiada por três vistas da plataforma. Cada segmento identifica o perfil de acesso e a ação mostrada.</p>
+      <p class="status" data-video-status role="status">Vídeo em preparação</p>
+      <div class="media-frame" data-media><p>O vídeo de visão geral será apresentado aqui depois da montagem. A descrição textual abaixo resume o percurso.</p></div>
+      <div class="actions" data-video-actions aria-label="Opções do vídeo"></div>
+      <p class="media-meta">Duração: <span data-duration>por indicar após a montagem</span></p>
+      <h3>Descrição textual</h3>
+      <ol class="steps">
+        <li><strong>Leitor:</strong> faz uma pergunta, consulta a resposta citada e abre a passagem do documento.</li>
+        <li><strong>Investigador:</strong> inspeciona uma frase removida pelo verificador, a classificação e a justificação registadas.</li>
+        <li><strong>Revisor de demonstração:</strong> abre uma tarefa anónima, consulta a evidência e interage com um critério da rubrica sem submeter uma avaliação.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="demonstracoes" aria-labelledby="demonstracoes-titulo">
+      <h2 id="demonstracoes-titulo">Três demonstrações específicas</h2>
       <div class="demo-grid">
-        <article class="demo-card"><p class="eyebrow">D1</p><h2>Resposta e rastreabilidade</h2><p>Uma resposta com citações por frase e o percurso até ao fragmento, à secção e à página de origem.</p><a class="demo-card__link" href="/aiidc/d1-rastreabilidade/">Consultar D1</a></article>
-        <article class="demo-card"><p class="eyebrow">D2</p><h2>Verificação de uma resposta</h2><p>A vista do investigador regista uma remoção, a classificação e a justificação produzidas pelo verificador.</p><a class="demo-card__link" href="/aiidc/d2-verificacao/">Consultar D2</a></article>
-        <article class="demo-card"><p class="eyebrow">D3</p><h2>Avaliação cega</h2><p>A interface de revisão apresenta uma resposta anónima, a respetiva evidência e um critério da rubrica.</p><a class="demo-card__link" href="/aiidc/d3-avaliacao-cega/">Consultar D3</a></article>
+        <article class="demo-card"><p class="eyebrow">D1</p><h3>Resposta e rastreabilidade</h3><p class="demo-card__meta">Leitor (VIEWER) ·&nbsp;18&nbsp;s</p><p>Uma pergunta conduz a uma resposta com citações por frase; a passagem aberta mostra a secção e a página de origem.</p><a class="demo-card__link" href="/aiidc/d1-rastreabilidade/">Ver D1<span class="visually-hidden"> — Resposta e rastreabilidade</span></a></article>
+        <article class="demo-card"><p class="eyebrow">D2</p><h3>Verificação de uma resposta</h3><p class="demo-card__meta">Investigador (RESEARCHER) ·&nbsp;17&nbsp;s</p><p>Na condição E, o investigador consulta uma frase removida, a classificação e a justificação do verificador.</p><a class="demo-card__link" href="/aiidc/d2-verificacao/">Ver D2<span class="visually-hidden"> — Verificação de uma resposta</span></a></article>
+        <article class="demo-card"><p class="eyebrow">D3</p><h3>Avaliação cega</h3><p class="demo-card__meta">Revisor de demonstração (REVIEWER) ·&nbsp;15&nbsp;s</p><p>Uma tarefa apresenta a resposta sob código anónimo, as passagens citadas e os critérios da rubrica.</p><a class="demo-card__link" href="/aiidc/d3-avaliacao-cega/">Ver D3<span class="visually-hidden"> — Avaliação cega</span></a></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ambito">
+      <div class="note">
+        <h2 id="ambito">O que estas demonstrações mostram</h2>
+        <p>Os vídeos documentam interações com o artefacto. Não medem o desempenho nem demonstram a correção de todas as respostas ou decisões do verificador. A revisão cega mostrada em D3 usa uma conta de demonstração; a avaliação INV-01 descrita na dissertação foi realizada pelo mestrando numa amostra e não constitui avaliação independente por especialistas.</p>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="site-footer__inner">Material suplementar · Dissertação sobre o artefacto AIIDC</div></footer>
+  <footer class="site-footer"><div class="site-footer__inner">
+    Material suplementar · Dissertação sobre o artefacto AIIDC
+    <ul class="footer-links" aria-label="Demonstrações"><li><a href="/aiidc/d1-rastreabilidade/">D1 — Resposta e rastreabilidade</a></li><li><a href="/aiidc/d2-verificacao/">D2 — Verificação de uma resposta</a></li><li><a href="/aiidc/d3-avaliacao-cega/">D3 — Avaliação cega</a></li></ul>
+  </div></footer>
 </body>
 </html>
