@@ -25,7 +25,7 @@ O verificador confirma os caminhos internos, os elementos essenciais das página
 Todos os dados editáveis estão em [`assets/js/video-config.js`](assets/js/video-config.js). Para cada demonstração, preencha:
 
 - `youtubeId`: apenas o ID do vídeo, e não o URL completo (por exemplo, o segmento após `youtu.be/`);
-- `mp4Url`: URL HTTPS absoluto para o ficheiro MP4;
+- `mp4Url`: URL HTTPS absoluto para o ficheiro MP4, ou caminho local no site (por exemplo, `/aiidc/assets/videos/d1-resposta-fonte.mp4`); sem `youtubeId`, o MP4 é apresentado diretamente num player `<video>`;
 - `duration`: duração final apresentada ao público, por exemplo `00:19`;
 - `version`: versão da demonstração, por exemplo `1.0`;
 - `date`: data ISO (`AAAA-MM-DD`), que será formatada em português.

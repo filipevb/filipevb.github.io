@@ -10,8 +10,9 @@
   var mp4IsValid = false;
   if (typeof config.mp4Url === "string") {
     try {
-      var mp4Url = new URL(config.mp4Url);
-      mp4IsValid = mp4Url.protocol === "https:" && /\.mp4(?:$|[?#])/i.test(mp4Url.href);
+      var mp4Url = new URL(config.mp4Url, window.location.href);
+      var isLocalPath = /^\/[^/]/.test(config.mp4Url);
+      mp4IsValid = (isLocalPath || mp4Url.protocol === "https:") && /\.mp4(?:$|[?#])/i.test(mp4Url.href);
     } catch (error) {
       mp4IsValid = false;
     }
@@ -37,6 +38,18 @@
     youtubeLink.textContent = "Ver no YouTube";
     youtubeLink.rel = "noopener noreferrer";
     actions.appendChild(youtubeLink);
+  }
+  if (!youtubeIdIsValid && mp4IsValid) {
+    var video = document.createElement("video");
+    video.src = config.mp4Url;
+    video.controls = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", "Vídeo da demonstração " + key.toUpperCase());
+    media.replaceChildren(video);
+    media.classList.add("media-frame--ready");
+    status.textContent = "Vídeo disponível";
   }
   if (mp4IsValid) {
     var mp4Link = document.createElement("a");
