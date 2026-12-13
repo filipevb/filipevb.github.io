@@ -4,18 +4,24 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const publicPrefix = "/aiidc";
 const pages = ["index.html", "d1-rastreabilidade/index.html", "d2-verificacao/index.html", "d3-avaliacao-cega/index.html"];
 const errors = [];
 for (const page of pages) {
   const html = await readFile(resolve(root, page), "utf8");
-  for (const required of ["<!doctype html>", 'lang="pt-PT"', '<meta name="viewport"', 'href="/assets/css/site.css"', 'href="#conteudo"', 'id="conteudo"']) {
+  for (const required of ["<!doctype html>", 'lang="pt-PT"', '<meta name="viewport"', 'href="/aiidc/assets/css/site.css"', 'href="#conteudo"', 'id="conteudo"']) {
     if (!html.includes(required)) errors.push(`${page}: falta ${required}`);
   }
   const links = [...html.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map((match) => match[1]);
   for (const link of links) {
     if (link.startsWith("//")) continue;
     const clean = link.split(/[?#]/)[0];
-    const target = clean.endsWith("/") ? `${clean}index.html` : clean;
+    if (!clean.startsWith(`${publicPrefix}/`)) {
+      errors.push(`${page}: caminho fora do prefixo ${publicPrefix}: ${link}`);
+      continue;
+    }
+    const projectPath = clean.slice(publicPrefix.length);
+    const target = projectPath.endsWith("/") ? `${projectPath}index.html` : projectPath;
     try { await access(resolve(root, `.${target}`)); }
     catch { errors.push(`${page}: caminho interno inexistente ${link}`); }
   }
